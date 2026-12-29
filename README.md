@@ -2,6 +2,14 @@
 
 Whole-body human-motion tracking stack for the 22-DoF **Booster K1** humanoid: Forward-Backward (FB) policy training adapted from [Roboparty/UFO](https://github.com/Roboparty/UFO), FP32 ONNX export with parity verification, and real-time Sony mocopi teleoperation with native C++ Qualcomm QNN inference on the onboard Adreno 740 GPU.
 
+## Live Hardware Demo
+
+![Booster K1 live Sony mocopi teleoperation demo](docs/figures/k1_teleop_demo.gif)
+
+*Live Sony mocopi teleoperation on the physical Booster K1: upper-body low-latency tracking and full-body tracking.*
+
+**Collaboration:** Built with a teammate on the same physical Booster K1. We each independently trained tracking policies and wrote control code, and ran live hardware tests together (one operator in the mocopi suit while the other monitored the laptop stack and robot safety).
+
 ```text
 Training (GPU / MuJoCo)
   Public mocap (KIT / Bandai / LAFAN1) -> GMR retarget -> UFO-FB (vendor/ufo + src/k1_motion) -> FP32 ONNX
@@ -37,11 +45,11 @@ python3 deploy/scripts/fetch_model.py
 | `deploy/src/` | ROS 2 packages (`k1_mocap` and `k1_mocap_interfaces`) for mocopi UDP ingest, causal playback buffering, distributed inference, safety watchdogs, and MuJoCo preview |
 | `deploy/scripts/` | Hugging Face model downloader, Fast DDS profile builder, native C++ build scripts, hardware timing benchmarks, and offline bundle staging |
 | `configs/`, `deploy/config/` | K1 kinematic/controller configs, mocopi-to-K1 retarget map, and pinned policy manifest |
-| `docs/figures/` | Onboard inference, DDS timing, live hardware walk, and UDP burst recovery plots |
+| `docs/figures/` | Live teleop demo GIF and onboard inference, DDS timing, live hardware walk, and UDP burst recovery plots |
 
 ## Hardware Benchmarks & Telemetry
 
-*Qualification note: onboard inference timing, numerical parity, 500 Hz DDS delivery, and physical locomotion telemetry were measured on physical Booster K1 hardware. The exported UFO-FB policy has verified onboard timing and numerical parity (`motor_output_connected = false`), and is marked `hardware_verified: false` in `manifest.json` pending closed-loop actuation qualification.*
+*Benchmark setup: UFO-FB policies from this stack were tested closed-loop on the physical Booster K1 (shown in the live demo above). For repeatable latency and numerical parity profiling without motor disturbances, the onboard QNN, DDS, and shadow-loop benchmarks below were measured on the physical K1 SoC with motor outputs disconnected (`motor_output_connected = false`; the exported step-33.1M manifest retains `hardware_verified: false` from export).*
 
 ### 1. Onboard K1 SoC Policy Inference (50 Hz = 20 ms Budget)
 
