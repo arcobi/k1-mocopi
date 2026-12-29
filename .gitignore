@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv*/
+.ufo-deps/
+
+# Heavy runtime, training, and dataset artifacts
+data/
+runs/
+artifacts/
+models/
+third_party/
+rosbags/
+logs/
+log/
+log-*/
+build/
+build-*/
+install/
+install-*/
+deploy/models/
+deploy/artifacts/
+deploy/assets/
+deploy/vendor/
+
+# Checkpoints and binary weights (hosted on Hugging Face)
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.npz
+!deploy/config/upstream_features.npz
+
+# Internal scratch notes
+STATE.md
+HISTORY.md
+notes/

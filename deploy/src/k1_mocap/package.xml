@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>k1_mocap</name><version>0.1.0</version>
+  <description>Mocopi retargeting and distributed UFO policy inference.</description>
+  <maintainer email="arcobi@users.noreply.github.com">arcobi</maintainer><license>CC-BY-NC-4.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>rcl_interfaces</exec_depend><exec_depend>k1_mocap_interfaces</exec_depend>
+  <exec_depend>launch_ros</exec_depend><exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend><exec_depend>python3-pyqt5</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

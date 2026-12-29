@@ -1,0 +1,10 @@
+# Headless pinned GMR/SOMA reference build; no policy or CUDA dependencies.
+numpy==1.26.4
+scipy==1.15.3
+mujoco==3.10.0
+mink==0.0.13
+qpsolvers==4.8.1
+daqp==0.7.2
+quadprog==0.1.13
+rich==14.2.0
+pytest==8.4.2

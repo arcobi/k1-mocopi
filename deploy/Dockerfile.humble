@@ -1,0 +1,10 @@
+ARG ROS_BASE=ros:humble-ros-base-jammy
+FROM ${ROS_BASE}
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg python3-pil fonts-dejavu-core libegl-mesa0 libgl1-mesa-dri \
+    python3-venv python3-pip python3-pyqt5 python3-colcon-common-extensions \
+    ros-humble-rosidl-default-generators ros-humble-std-msgs ros-humble-launch-ros \
+    libgl1 libegl1 libglib2.0-0 libxkbcommon-x11-0 libxcb-xinerama0 \
+    && rm -rf /var/lib/apt/lists/*
+ENV ROS_DISTRO=humble

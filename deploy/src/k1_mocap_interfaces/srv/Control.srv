@@ -1,0 +1,5 @@
+# live, neutral, stand, damping
+string command
+---
+bool accepted
+string message

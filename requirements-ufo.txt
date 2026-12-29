@@ -1,0 +1,16 @@
+# Shared UFO dependencies; install into an isolated CUDA or HIP Torch environment.
+pydantic==2.12.5
+pydantic-core==2.41.5
+annotated-types==0.8.0
+typing-inspection==0.4.4
+typing-extensions==4.16.0
+gymnasium==1.4.0
+farama-notifications==0.0.6
+cloudpickle==3.1.2
+tensordict==0.8.3
+safetensors==0.8.0
+orjson==3.13.0
+packaging==26.3
+termcolor==3.2.0
+POT==0.9.6.post1
+loguru==0.7.3

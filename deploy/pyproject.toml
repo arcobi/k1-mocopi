@@ -1,0 +1,22 @@
+[project]
+name = "k1-mocap"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<2", "onnxruntime>=1.18", "PyYAML>=6"]
+
+[project.optional-dependencies]
+laptop = ["mujoco==3.10.0", "mink==0.0.13", "daqp", "scipy==1.15.3", "rich", "Pillow"]
+test = ["pytest>=8,<9"]
+
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src/k1_mocap"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/k1_mocap"]
+testpaths = ["tests"]
+markers = ["ros: end-to-end ROS acceptance (requires built interfaces)"]
+
