@@ -10,6 +10,8 @@ Whole-body human-motion tracking stack for the 22-DoF **Booster K1** humanoid: F
 
 **Collaboration:** Built with a teammate on the same physical Booster K1. We each independently trained tracking policies and wrote control code, and ran live hardware tests together (one operator in the mocopi suit while the other monitored the laptop stack and robot safety).
 
+**Release history:** Clean public release exported from our private research monorepo to exclude non-redistributable mocap datasets, checkpoints, and internal experiment logs.
+
 ```text
 Training (GPU / MuJoCo)
   Public mocap (KIT / Bandai / LAFAN1) -> GMR retarget -> UFO-FB (vendor/ufo + src/k1_motion) -> FP32 ONNX
